@@ -1,0 +1,12 @@
+✅ Report
+
+✅ Please include a short, 300-word report that highlights three technical elements of your implementation that you find notable.
+
+✅ Explain what problem they solve and why you chose to implement them in this way.
+
+✅ Include this in your repository as a report.md file.
+
+✅ Our tips regarding the report:
+    ✅ You may consider using Markdown for your report.
+    ✅ Markdown is a markup language you can use for styling your plain text. It is widely used in programming, so it could be a good choice, but it is not required.
+    ✅ To assist your explanation you may use code snippets.

@@ -1,0 +1,142 @@
+######################################################################
+# SuperPy Voorraadbeheer - Gebruikershandleiding (2025)
+######################################################################
+
+Welkom bij SuperPy! Dit programma beheert inkoop, verkoop, voorraad, winst en grafieken via één centrale terminal-interface. 
+Alle commando's zijn voorzien van emoji's voor extra duidelijkheid.
+
+
+## Installatie
+1. Zorg dat Python 3 is geïnstalleerd.
+2. Installeer de benodigde pakketten:
+	- `pip install matplotlib`
+	- `pip install rich`
+3. Zet alle bestanden (`superpyterminal.py`, `inkoop.py`, `verkoop.py`, `winst.py`, `winstgrafiek.py`, csv-bestanden) in dezelfde map.
+4. Start een terminal in de juiste map.
+
+## Gebruikte imports
+In de scripts worden de volgende Python-modules gebruikt:
+    - `csv` (voor lezen/schrijven van csv-bestanden)
+    - `os` (voor padbeheer en bestandscontrole)
+    - `sys` (voor argumenten en systeemfuncties)
+    - `datetime` (voor datums en tijden)
+    - `decimal` (voor nauwkeurige prijsberekeningen)
+    - `argparse` (voor de command-line interface)
+    - `subprocess` (voor het aanroepen van andere scripts)
+    - `matplotlib.pyplot` (voor het plotten van grafieken)
+    - `rich.console` (voor gekleurde/gestylede terminaloutput)
+
+## Overzicht van commando's
+Gebruik altijd het centrale script:
+```
+python superpyterminal.py [commando]
+```
+
+### Beschikbare commando's:
+
+| Commando           | Omschrijving                                      |
+|--------------------|---------------------------------------------------|
+| help      ❓       | Hulp-sectie, overzicht van alle commando's        |
+| handleiding ❗     | Toon deze handleiding in de terminal              |
+| inkoop    📦       | Nieuwe producten aan de voorraad toevoegen        |
+| verkoop   🛒       | Producten verkopen uit de voorraad                |
+| winst     💰       | Toon de winst per maand en totaal van een jaar    |
+| winstgrafiek 📈    | Toon de winst per jaar in een grafiek             |
+
+## Voorbeelden
+
+## Het help-overzicht:
+```
+python superpyterminal.py help
+Opdrachten superpyterminal:
+	help           ➡️  hulp sectie ❓
+	handleiding    ➡️  toon de handleiding in de terminal ❗
+	inkoop         ➡️  nieuwe producten aan de voorraad toevoegen 📦
+	verkoop        ➡️  producten verkopen 🛒
+	winst          ➡️  toon de winst per maand en totaal van een jaar 💰
+	winstgrafiek   ➡️  toon de winst per jaar in een grafiek 📈
+```
+
+## Producten inkopen (inkoop 📦)
+Voeg nieuwe producten toe aan de voorraad. Elk product krijgt automatisch een uniek itemnummer (ID).
+
+Voorbeeld:
+```
+python superpyterminal.py inkoop
+Nieuw artikel toevoegen
+Wilt u een product toevoegen? (j/n): j
+
+Product naam: SSD 1TB
+Inkoop prijs: 75.00
+Nog een artikel toevoegen? (j/n): j
+Product naam: Gaming Muis
+Inkoop prijs: 35.00
+Nog een artikel toevoegen? (j/n): n
+Einde programma
+```
+Resultaat: De producten worden toegevoegd aan `_inkoop.csv` en `_voorraad.csv` met een uniek ID.
+
+## Producten verkopen (verkoop 🛒)
+Verkoop producten uit de voorraad op basis van het itemnummer (ID). De verkoopprijs wordt automatisch berekend (1,5 × inkoopprijs).
+
+Voorbeeld:
+```
+python superpyterminal.py verkoop
+Huidige voorraad:
+Item 1 | SSD 1TB - verkoopprijs: 112.50 euro
+Item 2 | Gaming Muis - verkoopprijs: 52.50 euro
+Wilt u een product kopen? (j/n): j
+Voer het itemnummer in dat u wilt kopen: 2
+Gaming Muis is beschikbaar en kan gekocht worden.
+Dat is dan 52.50 euro.
+Nog iets kopen? (j/n): n
+Programma wordt afgesloten.
+```
+Resultaat: Het product wordt uit de voorraad gehaald en toegevoegd aan `_verkoop.csv`.
+
+## Winst berekenen (winst 💰)
+Toon de winst per maand en de totale winst van een opgegeven jaar.
+
+Voorbeeld:
+```
+python superpyterminal.py winst
+Geef het jaar op waarvoor je de winst wilt berekenen (bv. 2025): 2025
+Winst per maand in 2025:
+jan:        0.00 euro
+feb:        0.00 euro
+maart:      0.00 euro
+april:      0.00 euro
+mei:        0.00 euro
+juni:       0.00 euro
+juli:       0.00 euro
+augustus:   0.00 euro
+september:  52.50 euro
+oktober:    112.50 euro
+november:   0.00 euro
+december:   0.00 euro
+Totaal winst in 2025: 165.00 euro
+```
+
+## Winst als grafiek tonen (winstgrafiek 📈)
+Toon de winst per maand als staafdiagram voor een gekozen jaar. Hiervoor is matplotlib vereist.
+
+Voorbeeld:
+```
+python superpyterminal.py winstgrafiek
+Van welk jaar wilt u de winstgrafiek zien (bijvoorbeeld 2025)?: 2025
+(Er verschijnt een grafiek met de winst per maand)
+```
+
+## Bestanden
+- `_inkoop.csv`: bevat alle ingekochte producten
+- `_voorraad.csv`: bevat de actuele voorraad
+- `_verkoop.csv`: bevat alle verkochte producten
+
+## Tips & Extra's
+- Gebruik altijd het itemnummer (ID) bij verkoop voor snelle selectie
+- Emoji's maken de interface overzichtelijker
+- Gebruik de help-optie voor een snel overzicht
+- Alle data wordt automatisch opgeslagen in csv-bestanden
+
+## Vragen?
+Neem contact op met de beheerder of raadpleeg de code voor meer details.
